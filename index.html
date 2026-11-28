@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roamly | Find Your Next Escape</title>
+<meta name="description" content="Discover India's breathtaking destinations, hidden gems and unforgettable escapes with Roamly.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:#17231f;background:#faf9f6}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:22px 7%;background:#faf9f6}
+.logo{font-size:26px;font-weight:700;letter-spacing:-1px;color:#164b3a}
+.logo span{color:#e58d55}
+.navlinks{display:flex;gap:28px;align-items:center;font-size:14px}
+.navlinks a:hover{color:#e58d55}
+.navbtn{background:#174a39;color:white;border:none;padding:12px 22px;border-radius:25px}
+.hero{min-height:590px;margin:0 3%;border-radius:25px;position:relative;overflow:hidden;display:flex;align-items:center;background:linear-gradient(90deg,rgba(8,28,24,.8),rgba(8,28,24,.15)),url('https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1800&q=85') center/cover}
+.hero-content{padding:65px 9%;max-width:760px;color:white}
+.tag{display:inline-block;padding:8px 14px;border:1px solid #ffffff70;border-radius:30px;font-size:12px;letter-spacing:1px;margin-bottom:22px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(42px,7vw,78px);line-height:1.1;margin-bottom:20px}
+.hero h1 span{color:#f3b17b}
+.hero p{font-size:17px;line-height:1.7;color:#e8ece8;max-width:500px;margin-bottom:30px}
+.hero-btn{display:inline-block;background:#f0a36b;color:#17231f;padding:15px 24px;border-radius:30px;font-weight:700}
+.section{padding:80px 7%}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:32px;gap:15px}
+.section-head h2{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,43px)}
+.section-head p{color:#6a7771;margin-top:10px}
+.destinations{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{border-radius:20px;overflow:hidden;background:white;box-shadow:0 8px 30px #13251a0a;transition:transform .3s}
+.card:hover{transform:translateY(-6px)}
+.card img{width:100%;height:270px;object-fit:cover;display:block}
+.card-body{padding:20px}
+.card-body small{color:#e28c55;font-weight:700;letter-spacing:1px}
+.card-body h3{font-size:23px;margin:9px 0}
+.card-body p{color:#68746e;line-height:1.6;font-size:14px}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.card-bottom a{color:#174a39;font-weight:700;font-size:14px}
+.card-bottom span{font-size:13px;color:#78827c}
+.about{background:#eaf0e9}
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about-img{width:100%;height:420px;object-fit:cover;border-radius:25px}
+.about h2{font-family:'Playfair Display',serif;font-size:42px;margin-bottom:20px}
+.about p{color:#53635a;line-height:1.8;margin-bottom:18px}
+.features{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.features span{background:white;padding:12px 16px;border-radius:20px;font-size:13px;font-weight:600}
+.cta{margin:70px 7%;border-radius:25px;padding:60px 25px;text-align:center;background:#174a39;color:white}
+.cta h2{font-family:'Playfair Display',serif;font-size:40px;margin-bottom:15px}
+.cta p{color:#d9e6df;margin-bottom:28px;line-height:1.6}
+.cta a{display:inline-block;padding:14px 24px;border-radius:25px;background:#f0a36b;color:#17231f;font-weight:700}
+footer{padding:30px 7%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;color:#6a7771;font-size:14px}
+footer strong{color:#174a39}
+#searchInput{padding:13px 18px;border:1px solid #dce2dd;border-radius:25px;width:min(100%,260px);outline:none}
+#searchInput:focus{border-color:#174a39}
+.hidden{display:none!important}
+@media(max-width:850px){
+.destinations{grid-template-columns:repeat(2,1fr)}
+.about-inner{grid-template-columns:1fr}
+.about-img{height:320px}
+}
+@media(max-width:600px){
+.nav{padding:18px 5%}
+.navlinks{gap:12px;font-size:12px}
+.navbtn{padding:9px 13px;font-size:12px}
+.hero{min-height:520px;margin:0 2%;border-radius:18px}
+.hero-content{padding:45px 7%}
+.hero p{font-size:15px}
+.section{padding:60px 5%}
+.destinations{grid-template-columns:1fr}
+.card img{height:240px}
+.section-head{align-items:flex-start;flex-direction:column}
+#searchInput{width:100%}
+.about h2{font-size:34px}
+.cta{margin:40px 5%;padding:45px 20px}
+.cta h2{font-size:32px}
+footer{padding:25px 5%}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+<a href="#" class="logo">roamly<span>.</span></a>
+<div class="navlinks">
+<a href="#destinations">Explore</a>
+<a href="#about">About</a>
+<a href="#contact" class="navbtn">Let's Go</a>
+</div>
+</nav>
+
+<header class="hero">
+<div class="hero-content">
+<div class="tag">YOUR NEXT ADVENTURE STARTS HERE</div>
+<h1>Find places<br>that <span>move you.</span></h1>
+<p>From quiet mountain escapes to vibrant coastal towns, discover India's most unforgettable destinations.</p>
+<a href="#destinations" class="hero-btn">Explore destinations ↗</a>
+</div>
+</header>
+
+<section class="section" id="destinations">
+<div class="section-head">
+<div>
+<h2>Explore India's gems</h2>
+<p>Places that deserve a place on your bucket list.</p>
+</div>
+<input type="search" id="searchInput" placeholder="Search destinations..." aria-label="Search destinations">
+</div>
+
+<div class="destinations" id="cards">
+
+<article class="card" data-name="manali himachal mountains snow">
+<img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=80" alt="Mountain scenery in Manali">
+<div class="card-body">
+<small>HIMACHAL PRADESH</small>
+<h3>Manali</h3>
+<p>Mountain air, pine forests and unforgettable Himalayan views.</p>
+<div class="card-bottom"><a href="https://www.google.com/search?q=Manali+travel+guide" target="_blank">Discover ↗</a><span>⛰ Mountains</span></div>
+</div>
+</article>
+
+<article class="card" data-name="goa beaches coast sunset">
+<img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=80" alt="Tropical beach">
+<div class="card-body">
+<small>GOA</small>
+<h3>Goa</h3>
+<p>Golden shores, sunsets and a little bit of freedom.</p>
+<div class="card-bottom"><a href="https://www.google.com/search?q=Goa+travel+guide" target="_blank">Discover ↗</a><span>🏖 Beach</span></div>
+</div>
+</article>
+
+<article class="card" data-name="udaipur rajasthan lake palace">
+<img src="https://images.unsplash.com/photo-1590756208328-1b0c4c8d88a7?auto=format&fit=crop&w=900&q=80" alt="Udaipur lake city">
+<div class="card-body">
+<small>RAJASTHAN</small>
+<h3>Udaipur</h3>
+<p>Royal palaces, serene lakes and old-world charm.</p>
+<div class="card-bottom"><a href="https://www.google.com/search?q=Udaipur+travel+guide" target="_blank">Discover ↗</a><span>🏰 Heritage</span></div>
+</div>
+</article>
+
+<article class="card" data-name="meghalaya waterfalls green nature">
+<img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80" alt="Forest in Meghalaya">
+<div class="card-body">
+<small>MEGHALAYA</small>
+<h3>Meghalaya</h3>
+<p>Cloud-covered hills, waterfalls and lush green trails.</p>
+<div class="card-bottom"><a href="https://www.google.com/search?q=Meghalaya+travel+guide" target="_blank">Discover ↗</a><span>🌿 Nature</span></div>
+</div>
+</article>
+
+<article class="card" data-name="ladakh mountains adventure road">
+<img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80" alt="High mountain peaks">
+<div class="card-body">
+<small>LADAKH</small>
+<h3>Ladakh</h3>
+<p>Wild landscapes, winding roads and adventure at altitude.</p>
+<div class="card-bottom"><a href="https://www.google.com/search?q=Ladakh+travel+guide" target="_blank">Discover ↗</a><span>🏔 Adventure</span></div>
+</div>
+</article>
+
+<article class="card" data-name="munnar kerala tea hills green">
+<img src="https://images.unsplash.com/photo-1593693411515-c202aef8b9b3?auto=format&fit=crop&w=900&q=80" alt="Tea plantation hills">
+<div class="card-body">
+<small>KERALA</small>
+<h3>Munnar</h3>
+<p>Rolling tea gardens, misty mornings and peaceful escapes.</p>
+<div class="card-bottom"><a href="https://www.google.com/search?q=Munnar+travel+guide" target="_blank">Discover ↗</a><span>🍃 Hills</span></div>
+</div>
+</article>
+
+</div>
+<p id="noResults" class="hidden" style="margin-top:25px;color:#68746e">No destinations found. Try another search.</p>
+</section>
+
+<section class="section about" id="about">
+<div class="about-inner">
+<img class="about-img" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=80" alt="Beautiful peaceful travel landscape">
+<div>
+<h2>Travel isn't just about places.</h2>
+<p>It's about the stories you collect, the people you meet and the moments that stay with you long after the journey ends.</p>
+<p>Roamly is your starting point for exploring India's beautiful destinations, finding inspiration and planning your next escape.</p>
+<div class="features">
+<span>✦ Discover</span>
+<span>✦ Explore</span>
+<span>✦ Experience</span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="cta" id="contact">
+<h2>Your next story awaits.</h2>
+<p>Stop scrolling. Start exploring.<br>Somewhere out there is your next unforgettable adventure.</p>
+<a href="#destinations">Find your destination ↗</a>
+</section>
+
+<footer>
+<div><strong>roamly.</strong> &nbsp;Made for the wanderers.</div>
+<div>© 2026 Roamly · Explore more, live more.</div>
+</footer>
+
+<script>
+const searchInput=document.getElementById('searchInput');
+const cards=document.querySelectorAll('.card');
+const noResults=document.getElementById('noResults');
+
+searchInput.addEventListener('input',function(){
+const term=this.value.toLowerCase().trim();
+let visible=0;
+cards.forEach(card=>{
+const matches=card.dataset.name.includes(term);
+card.classList.toggle('hidden',!matches);
+if(matches)visible++;
+});
+noResults.classList.toggle('hidden',visible!==0);
+});
+</script>
+</body>
+</html>
