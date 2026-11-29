@@ -219,5 +219,84 @@ if(matches)visible++;
 noResults.classList.toggle('hidden',visible!==0);
 });
 </script>
+<!-- ROAMLY TRAVEL ENQUIRY -->
+<section id="plan-trip" style="padding:50px 20px; background:#101820; color:white; border-radius:20px; margin:30px 10px;">
+  <div style="max-width:650px; margin:auto;">
+    <h2 style="text-align:center; font-size:30px;">Plan Your Next Adventure 🌍</h2>
+    <p style="text-align:center; color:#cbd5e1;">Tell us about your dream trip and we'll help you plan it.</p>
+
+    <form id="travelEnquiry">
+      <label>Your Name</label>
+      <input type="text" id="travelerName" placeholder="Your name" required style="width:100%;padding:12px;margin:8px 0 16px;box-sizing:border-box;border-radius:8px;">
+
+      <label>Email Address</label>
+      <input type="email" id="travelerEmail" placeholder="Your email" required style="width:100%;padding:12px;margin:8px 0 16px;box-sizing:border-box;border-radius:8px;">
+
+      <label>Destination</label>
+      <input type="text" id="destination" placeholder="Where do you want to go?" required style="width:100%;padding:12px;margin:8px 0 16px;box-sizing:border-box;border-radius:8px;">
+
+      <label>Travel Date</label>
+      <input type="date" id="travelDate" style="width:100%;padding:12px;margin:8px 0 16px;box-sizing:border-box;border-radius:8px;">
+
+      <label>Number of Travellers</label>
+      <input type="number" id="travellers" min="1" value="1" required style="width:100%;padding:12px;margin:8px 0 16px;box-sizing:border-box;border-radius:8px;">
+
+      <label>Special Requests</label>
+      <textarea id="requests" placeholder="Budget, preferences, activities..." rows="4" style="width:100%;padding:12px;margin:8px 0 20px;box-sizing:border-box;border-radius:8px;"></textarea>
+
+      <button type="button" id="whatsappBtn" style="width:100%;padding:14px;background:#25D366;color:white;border:none;border-radius:10px;font-size:16px;font-weight:bold;margin-bottom:12px;cursor:pointer;">
+        Send via WhatsApp
+      </button>
+
+      <button type="button" id="emailBtn" style="width:100%;padding:14px;background:#e5e7eb;color:#111827;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;">
+        Send via Email
+      </button>
+    </form>
+  </div>
+</section>
+
+<script>
+(function(){
+  function getMessage(){
+    const name = document.getElementById('travelerName').value.trim();
+    const email = document.getElementById('travelerEmail').value.trim();
+    const destination = document.getElementById('destination').value.trim();
+    const date = document.getElementById('travelDate').value || 'Not specified';
+    const travellers = document.getElementById('travellers').value;
+    const requests = document.getElementById('requests').value.trim() || 'None';
+
+    if(!name || !email || !destination || !travellers){
+      alert('Please fill in your name, email, destination and number of travellers.');
+      return null;
+    }
+
+    return `Roamly Travel Enquiry
+
+Name: ${name}
+Email: ${email}
+Destination: ${destination}
+Travel Date: ${date}
+Travellers: ${travellers}
+Special Requests: ${requests}`;
+  }
+
+  document.getElementById('whatsappBtn').addEventListener('click',function(){
+    const message = getMessage();
+    if(!message) return;
+
+    window.open('https://wa.me/919920767261?text='+encodeURIComponent(message),'_blank');
+  });
+
+  document.getElementById('emailBtn').addEventListener('click',function(){
+    const message = getMessage();
+    if(!message) return;
+
+    const subject = 'Roamly Travel Enquiry';
+    window.location.href = 'mailto:Shubhamkamble9305@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);
+  });
+})();
+</script>
+<!-- END ROAMLY TRAVEL ENQUIRY -->
+
 </body>
-</html>
+</html>  
